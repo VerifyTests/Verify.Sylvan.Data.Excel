@@ -69,7 +69,7 @@ public static void Initialize() =>
 ```cs
 [Test]
 public Task VerifyExcel() =>
-    VerifyFile("sample.xlsx");
+    VerifyFile(ProjectFiles.sample_xlsx);
 ```
 <sup><a href='/src/Tests/Samples.cs#L7-L13' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyExcel' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
@@ -83,7 +83,7 @@ public Task VerifyExcel() =>
 [Test]
 public Task VerifyExcelStream()
 {
-    var stream = new MemoryStream(File.ReadAllBytes("sample.xlsx"));
+    var stream = new MemoryStream(ProjectFiles.sample_xlsx.ReadAllBytes());
     return Verify(stream, "xlsx");
 }
 ```
@@ -99,7 +99,7 @@ public Task VerifyExcelStream()
 [Test]
 public Task VerifyExcelDataReader()
 {
-    using var stream = File.OpenRead("sample.xlsx");
+    using var stream = ProjectFiles.sample_xlsx.OpenRead();
     using var reader = ExcelDataReader.Create(stream, ExcelWorkbookType.ExcelXml);
     return Verify(reader);
 }
@@ -153,7 +153,7 @@ Used to configure options for writing CSV data.
 [Test]
 public Task CsvDataWriterOptions()
 {
-    using var stream = File.OpenRead("sample.xlsx");
+    using var stream = ProjectFiles.sample_xlsx.OpenRead();
     var options = new CsvDataWriterOptions
     {
         Delimiter = '\t',
@@ -177,7 +177,7 @@ The csv files are what was derived from the workbook, so Verify's [`ExcludeDeriv
 ```cs
 [Test]
 public Task SheetNamesOnly() =>
-    VerifyFile("sample.xlsx")
+    VerifyFile(ProjectFiles.sample_xlsx)
         .ExcludeDerivedTargets("csv");
 ```
 <sup><a href='/src/Tests/Samples.cs#L133-L140' title='Snippet source file'>snippet source</a> | <a href='#snippet-SheetNamesOnly' title='Start of snippet'>anchor</a></sup>

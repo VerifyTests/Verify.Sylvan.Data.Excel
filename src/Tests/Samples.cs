@@ -8,7 +8,7 @@ public class Samples
 
     [Test]
     public Task VerifyExcel() =>
-        VerifyFile("sample.xlsx");
+        VerifyFile(ProjectFiles.sample_xlsx);
 
     #endregion
 
@@ -99,7 +99,7 @@ public class Samples
     [Test]
     public Task VerifyExcelDataReader()
     {
-        using var stream = File.OpenRead("sample.xlsx");
+        using var stream = ProjectFiles.sample_xlsx.OpenRead();
         using var reader = ExcelDataReader.Create(stream, ExcelWorkbookType.ExcelXml);
         return Verify(reader);
     }
@@ -110,7 +110,7 @@ public class Samples
     [Test]
     public Task ReaderPastLastSheet()
     {
-        using var stream = File.OpenRead("sample.xlsx");
+        using var stream = ProjectFiles.sample_xlsx.OpenRead();
         using var reader = ExcelDataReader.Create(stream, ExcelWorkbookType.ExcelXml);
         while (reader.NextResult())
         {
@@ -124,7 +124,7 @@ public class Samples
     [Test]
     public Task VerifyExcelStream()
     {
-        var stream = new MemoryStream(File.ReadAllBytes("sample.xlsx"));
+        var stream = new MemoryStream(ProjectFiles.sample_xlsx.ReadAllBytes());
         return Verify(stream, "xlsx");
     }
 
@@ -134,7 +134,7 @@ public class Samples
 
     [Test]
     public Task SheetNamesOnly() =>
-        VerifyFile("sample.xlsx")
+        VerifyFile(ProjectFiles.sample_xlsx)
             .ExcludeDerivedTargets("csv");
 
     #endregion
@@ -144,7 +144,7 @@ public class Samples
     [Test]
     public Task CsvDataWriterOptions()
     {
-        using var stream = File.OpenRead("sample.xlsx");
+        using var stream = ProjectFiles.sample_xlsx.OpenRead();
         var options = new CsvDataWriterOptions
         {
             Delimiter = '\t',
